@@ -10,7 +10,7 @@
 //   down <number>   a key goes down and stays down
 //   up <number>
 //   pad <buttons>   the gamepad's buttons (TTP_PAD_*), until the next line
-//   shot            keep the next picture
+//   shot            keep the picture that is on the screen
 //   quit            as the power button
 //   end             stop the program
 // Lines that start with # are comments. The times must not go back.

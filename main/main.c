@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 //
 // Titus the Fox and Moktar (OpenTitus) for the Tanmatsu: brings up the
 // badge, reports a crash of the previous run, finds the game data on the SD

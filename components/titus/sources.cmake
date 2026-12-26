@@ -69,8 +69,12 @@ function(tt_make_changed_sources folder)
     if (sdl_player_data.aad.data_size < 0) {" "tt_music_load(&(sdl_player_data.aad.data), &seg_reduction);
     if (sdl_player_data.aad.data_size < 0) {
         AUDIOMODE = 0;")
-    tt_change(${new}/audio.c "    FX_TIME = 15;" "    if (!tt_music_has_effects()) return 0;
+    tt_change(${new}/audio.c "    FX_TIME = 15;" "    if (tt_music_effects() == NULL) return 0;
     FX_TIME = 15;")
+    # The effects have a table of their own (port/tt_music.c).
+    tt_change(${new}/audio.c "    tmp1 = SFX_OFFSET;" "    raw_data = (unsigned char *)tt_music_effects();
+    if (raw_data == NULL) return 0;
+    tmp1 = 0;")
     tt_change(${new}/audio.c "#include \"globals.h\"" "#include \"tt_music.h\"
 #include \"globals.h\"")
     tt_change(${new}/audio.c "    if (song_type[song_number] == 0) {" "    if (raw_data == NULL) return;

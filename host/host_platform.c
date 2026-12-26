@@ -91,6 +91,27 @@ uint16_t* ttp_picture(int* number) {
     return buffer;
 }
 
+// The picture that the game showed last.
+static int shown_w, shown_h;
+
+static void take_shot(void) {
+    const uint16_t* const p = buffer;
+    const int             w = shown_w, h = shown_h;
+    char name[512];
+    snprintf(name, sizeof(name), "%s/shot%03d.ppm", out_dir, shots++);
+    FILE* f = fopen(name, "wb");
+    if (f != NULL) {
+        fprintf(f, "P6\n%d %d\n255\n", w, h);
+        for (int i = 0; i < w * h; i++) {
+            const uint8_t rgb[3] = {(uint8_t)((p[i] >> 11) << 3), (uint8_t)(((p[i] >> 5) & 63) << 2),
+                                    (uint8_t)((p[i] & 31) << 3)};
+            fwrite(rgb, 1, 3, f);
+        }
+        fclose(f);
+    }
+    printf("host: %u ms: %s\n", ttp_ticks_ms(), name);
+}
+
 void ttp_present(const uint16_t* p, int w, int h, float aspect) {
     (void)aspect;
     frames++;
@@ -105,21 +126,8 @@ void ttp_present(const uint16_t* p, int w, int h, float aspect) {
         }
         printf("sum %u %08x\n", ttp_ticks_ms(), sum);
     }
-    if (tt_script_take_shot()) {
-        char name[512];
-        snprintf(name, sizeof(name), "%s/shot%03d.ppm", out_dir, shots++);
-        FILE* f = fopen(name, "wb");
-        if (f != NULL) {
-            fprintf(f, "P6\n%d %d\n255\n", w, h);
-            for (int i = 0; i < w * h; i++) {
-                const uint8_t rgb[3] = {(uint8_t)((p[i] >> 11) << 3), (uint8_t)(((p[i] >> 5) & 63) << 2),
-                                        (uint8_t)((p[i] & 31) << 3)};
-                fwrite(rgb, 1, 3, f);
-            }
-            fclose(f);
-        }
-        printf("host: %u ms: %s\n", ttp_ticks_ms(), name);
-    }
+    shown_w = w;
+    shown_h = h;
 }
 
 void* ttp_alloc(size_t bytes) {
@@ -154,7 +162,11 @@ bool ttp_poll(ttp_event_t* ev) {
     if (now >= run_ms || tt_script_ended()) {
         finish();
     }
-    return tt_script_poll(now, ev);
+    const bool any = tt_script_poll(now, ev);
+    if (tt_script_take_shot()) {
+        take_shot();
+    }
+    return any;
 }
 
 bool ttp_audio_start(ttp_audio_fill_t fill) {

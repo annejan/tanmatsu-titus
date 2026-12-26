@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 #
 # OpenTitus, the free engine for Titus the Fox and Moktar, as an ESP-IDF
 # component. sources.cmake lists what is built of the unchanged upstream

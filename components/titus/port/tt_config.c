@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 //
 // What the engine reads from game.conf, for the game that is on the card:
 // the values of its bin/titus/game.conf and bin/moktar/game.conf. And the

@@ -1,0 +1,174 @@
+# SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
+# SPDX-License-Identifier: MIT
+#
+# Titus the Fox: title, menu, level 1, the code of the last level (EBEA, level 15),
+# which froze in the unchanged engine, then the power button's quit.
+# Copy it to /sd/titus/script.txt; tools/card.py does.
+# "end" only counts when the quit did not work.
+8000 shot
+9000 key 40
+13000 key 40
+17000 key 40
+21000 key 40
+27000 shot
+28000 key 40
+32000 shot
+33000 key 40
+36000 shot
+37000 down 79
+37500 down 82
+37750 up 82
+38400 down 82
+38650 up 82
+39300 down 82
+39550 up 82
+39750 key 44
+40200 down 82
+40450 up 82
+41100 down 82
+41350 up 82
+41600 up 79
+41610 down 80
+41900 up 80
+41910 down 79
+42000 down 82
+42000 shot
+42250 up 82
+42450 key 44
+42900 down 82
+43150 up 82
+43800 down 82
+44050 up 82
+44700 down 82
+44950 up 82
+45150 key 44
+45600 down 82
+45850 up 82
+46100 up 79
+46110 down 80
+46400 up 80
+46410 down 79
+46500 down 82
+46750 up 82
+47400 down 82
+47650 up 82
+47850 key 44
+48300 down 82
+48550 up 82
+49200 down 82
+49450 up 82
+50000 shot
+50100 down 82
+50350 up 82
+50550 key 44
+50600 up 79
+50610 down 80
+50900 up 80
+50910 down 79
+51000 down 82
+51250 up 82
+51900 down 82
+52150 up 82
+52800 down 82
+53050 up 82
+53250 key 44
+53700 down 82
+53950 up 82
+54600 down 82
+54850 up 82
+55100 up 79
+55110 down 80
+55400 up 80
+55410 down 79
+55500 down 82
+55750 up 82
+55950 key 44
+56400 down 82
+56650 up 82
+57300 down 82
+57550 up 82
+58200 down 82
+58450 up 82
+58650 key 44
+59100 down 82
+59350 up 82
+59600 up 79
+59610 down 80
+59900 up 80
+59910 down 79
+60000 down 82
+60000 shot
+60250 up 82
+60900 down 82
+61150 up 82
+61350 key 44
+61950 up 79
+63000 key 41
+72000 shot
+73000 key 81
+74000 key 40
+78000 shot
+79000 key 8
+79400 key 5
+79800 key 8
+80200 key 4
+81500 shot
+84500 shot
+85000 key 40
+90000 key 40
+95000 shot
+97000 down 79
+97500 down 82
+97750 up 82
+98400 down 82
+98650 up 82
+99300 down 82
+99550 up 82
+99750 key 44
+100200 down 82
+100450 up 82
+101100 down 82
+101350 up 82
+101600 up 79
+101610 down 80
+101900 up 80
+101910 down 79
+102000 down 82
+102250 up 82
+102450 key 44
+102900 down 82
+103000 shot
+103150 up 82
+103800 down 82
+104050 up 82
+104700 down 82
+104950 up 82
+105150 key 44
+105600 down 82
+105850 up 82
+106100 up 79
+106110 down 80
+106400 up 80
+106410 down 79
+106500 down 82
+106750 up 82
+107400 down 82
+107650 up 82
+107850 key 44
+108300 down 82
+108550 up 82
+109200 down 82
+109450 up 82
+110100 down 82
+110350 up 82
+110550 key 44
+110600 up 79
+110610 down 80
+110900 up 80
+110910 down 79
+111000 down 82
+111000 shot
+111250 up 82
+111950 up 79
+113000 quit
+125000 end

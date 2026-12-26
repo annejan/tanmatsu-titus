@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 #
 # The engine's static data without start values goes to PSRAM. That of the
 # sound (the note player in audio.c, the AdLib emulator) and of the port

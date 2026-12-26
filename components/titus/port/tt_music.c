@@ -5,6 +5,10 @@
 // OpenTitus wants them cut out as "music.bin"; this takes them from the
 // program itself: FOX.COM, which its packer made of an LZW stream of the same
 // kind as the game's .SQZ files, or Moktar.exe, which is not packed.
+//
+// GOG's Moktar.exe has no AdLib table for the effects. The table that OpenTitus has from another release of Moktar is the
+// one in FOX.COM, byte for byte: so Moktar gets its effects from there, when
+// the folder FOX is next to its own.
 
 #include "tt_music.h"
 
@@ -34,7 +38,11 @@ static const release_t releases[] = {
     {"music.bin", 18184, 0, 18184, 3732, 1345, true},
 };
 
-static bool has_effects;
+// The effects are a table inside the music, of 14 times 11 bytes.
+#define EFFECTS_AT   1950
+#define EFFECTS_SIZE 154
+static uint8_t effects[EFFECTS_SIZE];
+static bool    has_effects;
 
 static uint8_t* read_file(const char* name, size_t* size) {
     FILE* f = tt_fopen(name, "rb");
@@ -138,29 +146,63 @@ static uint8_t* unpack_program(uint8_t* data, size_t* size) {
     return data;
 }
 
+// The program in memory, when it is the release that this port knows.
+static uint8_t* load_release(const release_t* r, const char* path) {
+    size_t   size;
+    uint8_t* data = read_file(path, &size);
+    if (data != NULL) {
+        data = unpack_program(data, &size);
+        if (size == r->size && (data[r->at] | data[r->at + 1] << 8) == r->first) {
+            return data;
+        }
+        free(data);
+    }
+    return NULL;
+}
+
+static void take_effects(const release_t* r, const uint8_t* data) {
+    memcpy(effects, data + r->at + EFFECTS_AT, EFFECTS_SIZE);
+    has_effects = true;
+}
+
+// From FOX.COM in the folder FOX next to the game's own.
+static void effects_of_titus(void) {
+    char        path[300];
+    const char* dir = ttp_data_dir();
+    const char* end = strrchr(dir, '/');
+    if (end == NULL) {
+        return;
+    }
+    snprintf(path, sizeof(path), "%.*s/FOX/FOX.COM", (int)(end - dir), dir);
+    uint8_t* data = load_release(&releases[0], path);
+    if (data != NULL) {
+        take_effects(&releases[0], data);
+        free(data);
+    }
+}
+
 int tt_music_load(uint8_t** music, uint16_t* segment) {
     *music = NULL;
     for (size_t i = 0; i < sizeof(releases) / sizeof(releases[0]); i++) {
         const release_t* r = &releases[i];
-        size_t           size;
-        uint8_t*         data = read_file(r->file, &size);
-        if (data == NULL) {
-            continue;
-        }
-        data = unpack_program(data, &size);
-        if (size == r->size && (data[r->at] | data[r->at + 1] << 8) == r->first) {
+        uint8_t*         data = load_release(r, r->file);
+        if (data != NULL) {
             // The engine reads one word past the end of the last song's list.
             uint8_t* part = ttp_alloc(r->length + 4);
             if (part != NULL) {
                 memcpy(part, data + r->at, r->length);
                 memset(part + r->length, 0xFF, 4);
+                if (r->effects) {
+                    take_effects(r, data);
+                } else {
+                    effects_of_titus();
+                }
                 free(data);
                 char line[80];
-                snprintf(line, sizeof(line), "The music: from %s%s", r->file, r->effects ? "" : ", no sound effects");
+                snprintf(line, sizeof(line), "The music: from %s%s", r->file, r->effects ? "" : (has_effects ? ", the effects from FOX.COM" : ", no sound effects"));
                 ttp_log(false, line);
-                *music      = part;
-                *segment    = (uint16_t)r->segment;
-                has_effects = r->effects;
+                *music   = part;
+                *segment = (uint16_t)r->segment;
                 return (int)r->length;
             }
         }
@@ -170,6 +212,6 @@ int tt_music_load(uint8_t** music, uint16_t* segment) {
     return -1;
 }
 
-bool tt_music_has_effects(void) {
-    return has_effects;
+const uint8_t* tt_music_effects(void) {
+    return has_effects ? effects : NULL;
 }

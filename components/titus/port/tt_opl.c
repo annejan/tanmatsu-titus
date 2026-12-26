@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 //
 // The engine's opl/opl.h, which is Chocolate Doom's, on the AdLib emulator
 // in opl2/. The engine uses one callback at a time, which sets itself again
@@ -58,7 +58,7 @@ static void fill(int16_t* samples, int frames) {
         samples[2 * i + 1] = v;
     }
     ttp_audio_unlock();
-    tt_count_mix(ttp_micros() - start);
+    tt_count_mix(ttp_micros() - start, samples, frames);
 }
 
 opl_init_result_t OPL_Init(unsigned int port_base) {

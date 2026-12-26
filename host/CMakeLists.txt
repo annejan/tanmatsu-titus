@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 #
 # The port on a PC, without a window: the same engine and SDL stand-in as on
 # the badge, with a script for the input (host_platform.c).

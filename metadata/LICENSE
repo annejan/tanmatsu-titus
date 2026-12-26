@@ -29,8 +29,8 @@ later (LICENSES/GPL-3.0-or-later.txt). Each part keeps its own licence.
 
 4. The Tanmatsu port (main, host, components/titus/port and shim, the build
    files and tools) is copyright (c) 2026 Anne Jan Brouwer. The SPDX header
-   of each file gives its licence: GPL-3.0-or-later, GPL-2.0-or-later, MIT or
-   CC0-1.0. The icons are original art, under the MIT licence.
+   of each file gives its licence: MIT or CC0-1.0, and GPL-3.0-or-later for
+   components/titus/sources.cmake, which quotes the engine. The icons are original art, under the MIT licence.
 
 5. The app binary also has these libraries in it. They are not in this
    repository: the build gets them from ESP-IDF and from the component

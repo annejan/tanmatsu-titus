@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 //
 // The badge below tt_platform.h, and OpenTitus' start and end. After
 // tanmatsu-tyrian's platform file.
@@ -160,11 +160,12 @@ static void extra(char* text, size_t size) {
     tpk_display_stats_t d;
     tpk_display_get_stats(&d);
     snprintf(text, size,
-             "a frame: convert %u us, present %u us; spare %u ms/s; sound %u ms/s, worst block %u us; "
+             "a frame: convert %u us, present %u us; spare %u ms/s; sound %u ms/s, worst block %u us, "
+             "%u frames/s, peak %u; "
              "idle %d%% %d%%; shown %u, replaced %u",
              (unsigned)(s.convert_us / frames), (unsigned)(s.present_us / frames),
-             (unsigned)(ms ? s.delay_us / ms : 0), (unsigned)(ms ? s.mix_us / ms : 0), (unsigned)s.mix_worst, idle[0],
-             idle[1], (unsigned)d.presented, (unsigned)d.replaced);
+             (unsigned)(ms ? s.delay_us / ms : 0), (unsigned)(ms ? s.mix_us / ms : 0), (unsigned)s.mix_worst,
+             (unsigned)(ms ? s.mix_frames * 1000ull / ms : 0), (unsigned)s.mix_peak, idle[0], idle[1], (unsigned)d.presented, (unsigned)d.replaced);
 }
 
 // The power button. The game gets a quit request and ends. A game that loads
@@ -245,19 +246,34 @@ uint16_t* ttp_picture(int* number) {
     }
 }
 
+// The picture that the game showed last: many of its screens are shown once
+// and then wait for a key.
+typedef struct {
+    const uint16_t* pixels;
+    int             w, h;
+} picture_t;
+static picture_t on_screen;
+
+static void take_shot(void) {
+    const picture_t p = on_screen;
+    if (p.pixels == NULL) {
+        tpk_heartbeat_note("a shot before the first picture");
+        return;
+    }
+    char name[80];
+    snprintf(name, sizeof(name), TT_GAME_DIR "/shot%03d.raw", shots++);
+    // Not inside the log call: a release build compiles that out.
+    const esp_err_t err = tpk_display_dump_picture(name, p.pixels, (size_t)p.w, (size_t)p.h, (size_t)p.w, false);
+    ESP_LOGI(TAG, "script: %s %s", name, esp_err_to_name(err));
+    tpk_heartbeat_note("%s %s", name, err == ESP_OK ? "written" : "NOT written");
+}
+
 void ttp_present(const uint16_t* picture, int w, int h, float aspect) {
     tpk_display_set_pixel_aspect(aspect);
     tpk_display_present_async_sized(picture, (size_t)w, (size_t)h, (size_t)w);
     tpk_heartbeat_frame();
     tpk_crashlog_progress();
-    if (scripted && tt_script_take_shot()) {
-        char name[80];
-        snprintf(name, sizeof(name), TT_GAME_DIR "/shot%03d.raw", shots++);
-        // Not inside the log call: a release build compiles that out.
-        const esp_err_t err = tpk_display_dump_picture(name, picture, (size_t)w, (size_t)h, (size_t)w, false);
-        ESP_LOGI(TAG, "script: %s %s", name, esp_err_to_name(err));
-        tpk_heartbeat_note("%s %s", name, err == ESP_OK ? "written" : "NOT written");
-    }
+    on_screen = (picture_t){picture, w, h};
 }
 
 void* ttp_alloc(size_t bytes) {
@@ -289,6 +305,9 @@ bool ttp_poll(ttp_event_t* ev) {
     if (scripted) {
         if (tt_script_poll(ttp_ticks_ms(), ev)) {
             return true;
+        }
+        if (tt_script_take_shot()) {
+            take_shot();
         }
         if (tt_script_ended()) {
             tpk_heartbeat_note("the script's end");

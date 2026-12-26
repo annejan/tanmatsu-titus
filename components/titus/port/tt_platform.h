@@ -72,6 +72,8 @@ typedef struct {
     uint32_t present_us;  // in ttp_picture() and ttp_present()
     uint32_t mix_us;      // in the sound callback
     uint32_t mix_worst;   // the longest one
+    uint32_t mix_frames;  // stereo frames made
+    uint32_t mix_peak;    // the loudest sample, to 32768
     uint32_t delay_us;    // waiting: the time the game had to spare
 } ttp_stats_t;
 void ttp_take_stats(ttp_stats_t* out);

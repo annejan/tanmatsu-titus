@@ -50,7 +50,11 @@ stream as in the `.SQZ` files. Unpacked it has 63985 bytes, and its music
 (18749 bytes at 28677) is the same, byte for byte, as OpenTitus' `music.bin`.
 `Moktar.exe` (59082 bytes) is not packed: music at 24560, 18030 bytes. This is
 another release than the one OpenTitus' `music.bin` came from, and it has no
-table of sound effects, so Moktar plays without effects.
+AdLib table of sound effects: neither the 14 instruments nor their first halves
+are anywhere in the file. It has a driver for the PC speaker (port 42h, at
+1859h in the file), so the effects are probably played there. The table of OpenTitus' `music.bin` for
+Moktar, from another release, is the same 154 bytes as in `FOX.COM`, so the
+port takes it from there when the folder `FOX` is next to `MOKTAR`.
 
 ## Measured on a PC
 
@@ -64,6 +68,7 @@ Host build with the GOG files, input by script, pictures looked at.
 | Code screen, last level, pause, three picture sizes, lost life, game over, Esc to the menu, Esc out | right |
 | Tour with the engine's test keys, 581 s of game time, both games, checks on | no finding |
 | Random keys from a fixed seed, 320 s in each of the 15 levels of Titus and 16 of Moktar, checks on | 330,000 pictures, ends in every level. The checks report shifts of negative numbers only, which GCC defines |
+| The autotest scripts, also with the start 5 s later, both games, checks on | right: 14 pictures each, last level and its end seen, clean quit |
 | The last level of both games | the unchanged engine hangs there for ever, found by the random keys; changed in `scroll.c` |
 | Heap, 32-bit build, whole tour | at most 1,783,816 bytes (Titus), 1,784,936 (Moktar); 1,786,392 with the last level |
 | Music and effects | both games play; peaks 12,025 to 31,830 of 32,767 |
@@ -74,12 +79,21 @@ Host build with the GOG files, input by script, pictures looked at.
 
 | What | Debug | Release |
 |---|---|---|
-| `application.bin` | 757,056 bytes (12 pages of AppFS) | 590,320 bytes (10 pages) |
+| `application.bin` | 757,840 bytes (12 pages of AppFS) | 591,120 bytes (10 pages) |
 | Internal RAM, static (`.iram0.text`, `.dram0.data`, `.dram0.bss`) | 124,932 | 115,332 |
 | PSRAM, static (`.ext_ram.bss`) | 12,244 | 12,244 |
 
 Estimate: about 2 MB of PSRAM for the engine, plus the pictures of the port
 kit. Memory is no concern.
+
+## Licences
+
+The app as a whole is GPL-3.0-or-later, because of the engine. The owner,
+26 December 2026: their own GPL files "can always become MIT". So the port's
+files are MIT now, apart from `components/titus/sources.cmake`, which quotes
+lines of the engine. Before that each file was compared with the engine
+sources in the other ports: tanmatsu-prehistorik2 `NOTES.md`, "Licences", has
+the method and the result.
 
 ## Not tested
 
@@ -90,20 +104,29 @@ kit. Memory is no concern.
 
 ## Test plan for the badge
 
-Card: `titus/` from the staging folder, with `MANIFEST-titus.txt`.
+`tools/card.py` talks to the card with badgelink's command line tool. Its
+head explains the commands. It was tested with a stand-in for the tool, not
+with the badge.
 
-1. Start: the question which game, title, menu, music.
-2. Level 1 by hand: walk, jump, throw, two keys at once. F5: the three sizes.
-3. Volume keys, P, Esc to the menu, Esc out of the game.
-4. Read the heartbeat: free memory, sound in ms a second, time of a picture.
-5. Start again: Enter on the code screen goes to the last level.
-6. Moktar the same way, and a USB gamepad.
+1. `make install DEVICE=tanmatsu RELEASE=1`, then
+   `tools/card.py data ~/scout-data/sdcard/MANIFEST-titus.txt`: folders, 44
+   files, then names and sizes are compared.
+2. `tools/card.py test titus`, `make run DEVICE=tanmatsu`. The run takes 113
+   seconds and ends in the launcher: title, menu, level 1 with keys, the code
+   EBEA, level 15 (the one that froze), 14 pictures, quit.
+3. `tools/card.py fetch titus <folder>`: `test-record.txt` has the heartbeat
+   (frames, memory, sound in ms a second, sound frames a second and the
+   loudest sample) and "quitting to the launcher".
+4. The same with `moktar` (code 3B9C, level 16).
+5. `tools/card.py clean titus`. Without this the script starts at every start.
+6. By hand: two keys at once, F5, volume keys, Esc, a USB gamepad, the sound
+   by ear.
 
 ## Builds
 
 | Date | Build | State |
 |---|---|---|
-| 26 December 2026 | 0.1.0, first link | not installed |
+| 26 December 2026 | 0.1.0, first link | not installed; autotest scripts, sound counters, Moktar effects from FOX.COM |
 
 ## Lessons for the skill
 

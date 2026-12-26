@@ -9,4 +9,5 @@
 // The music's data, for free(), and what its pointers count from. Returns
 // its length, or -1: then the game plays without sound.
 int  tt_music_load(uint8_t** music, uint16_t* segment);
-bool tt_music_has_effects(void);
+// The table of the 14 sound effects, or NULL.
+const uint8_t* tt_music_effects(void);

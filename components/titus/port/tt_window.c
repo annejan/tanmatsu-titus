@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 //
 // In the place of the engine's window.c: its screen of 352x200 RGB565 pixels
 // goes to the panel, 320 pixels of it, moved by the engine's fine scrolling.

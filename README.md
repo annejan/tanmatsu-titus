@@ -59,8 +59,10 @@ at the last level you reached.
 | Start | pause |
 | Back | Esc |
 
-Moktar has music but no sound effects: its program file has no table of
-them that the engine can read.
+**Moktar's sound effects** need the folder `FOX` on the card too. The
+program of the Moktar in the GOG release has no AdLib table for them. The app takes the table from `FOX.COM`: it is the same,
+byte for byte, as the one another release of Moktar has. With only the folder
+`MOKTAR` there is music and no effects.
 
 ## Build
 
