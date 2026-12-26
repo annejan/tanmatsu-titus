@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# The engine's static data without start values goes to PSRAM. That of the
+# sound (the note player in audio.c, the AdLib emulator) and of the port
+# stays in internal RAM: the audio task uses it.
+
+[scheme:tt_extram_bss]
+entries:
+    bss -> extern_ram
+    common -> extern_ram
+
+[mapping:titus]
+archive: libtitus.a
+entries:
+    if ESP_ALLOW_BSS_SEG_EXTERNAL_MEMORY = y:
+        * (tt_extram_bss)
+        adlibemu (default)
+        audio (default)
+        tt_sdl (default)
+        tt_opl (default)
+        tt_files (default)
+        tt_music (default)
+        tt_pad (default)
+        tt_script (default)
+        tt_settings (default)
+        tt_stats (default)
+        tt_window (default)
+        tt_input (default)
+        tt_tanmatsu (default)

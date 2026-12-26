@@ -1,0 +1,52 @@
+Titus the Fox (OpenTitus) for Tanmatsu
+======================================
+
+This app is built from OpenTitus
+(https://github.com/mynameiswanderson/OpenTitusCEnhanced), a free engine for
+the DOS games Titus the Fox (1992) and Moktar (1991) of Titus. It needs the
+data of the original game, which is not part of this app. The parts have
+these licences. LICENSES/ has every licence text; REUSE.toml and the SPDX
+header of each source file say which file is under which.
+
+The app as a whole is under the GNU General Public License, version 3 or
+later (LICENSES/GPL-3.0-or-later.txt). Each part keeps its own licence.
+
+1. OpenTitus (components/titus/opentitus, a git submodule at e7f4e8a) is
+   copyright (C) 2008 - 2011 The OpenTitus team, under the GNU General Public
+   License, version 3 or later (the header of each file). The build changes a
+   copy of seven files (components/titus/sources.cmake). Of its opl/ folder,
+   which is from Chocolate Doom, only the header opl.h is used: copyright (C)
+   2005-2014 Simon Howard, under version 2 or later.
+
+2. The AdLib emulator (components/titus/opl2) is copyright (C) 2002-2010 The
+   DOSBox Team, originally based on ADLIBEMU.C, copyright (C) 1998-2001 Ken
+   Silverman, under the GNU Lesser General Public License, version 2.1 or
+   later. It is changed: it counts with float and not with double.
+
+3. tanmatsu-port-kit (port-kit, a git submodule) is copyright (c) 2026
+   Anne Jan Brouwer. The SPDX header of each of its files gives the
+   licence: MIT, BSD-2-Clause, or Unlicense OR CC0-1.0.
+
+4. The Tanmatsu port (main, host, components/titus/port and shim, the build
+   files and tools) is copyright (c) 2026 Anne Jan Brouwer. The SPDX header
+   of each file gives its licence: GPL-3.0-or-later, GPL-2.0-or-later, MIT or
+   CC0-1.0. The icons are original art, under the MIT licence.
+
+5. The app binary also has these libraries in it. They are not in this
+   repository: the build gets them from ESP-IDF and from the component
+   registry (dependencies.lock has the versions).
+   - ESP-IDF v6.0.2 and the Espressif components for USB and the display
+     panel: copyright (c) Espressif Systems (Shanghai) CO LTD, under the
+     Apache License, version 2.0. ESP-IDF has parts by others, under their
+     own licences: see "Copyrights and Licenses" in its documentation.
+   - badge-bsp and the Nicolai Electronics drivers for the audio codec, the
+     panel and the coprocessor: copyright (c) 2025 Nicolai Electronics,
+     badge-bsp also (c) 2024 Orange-Murker, under the MIT licence.
+   - hid-host: copyright (c) 2026 Anne Jan Brouwer, under the MIT licence.
+   - pax-gfx: copyright (c) 2021-2026 Julian Scheffers, under the MIT
+     licence.
+   - bmi270: copyright (c) 2025 Nicolai Electronics and (c) 2023 Bosch
+     Sensortec GmbH, under the BSD 3-Clause licence.
+
+Titus the Fox and Moktar are the property of their owners. This port is not
+made, endorsed or supported by them or by the OpenTitus developers.
