@@ -127,6 +127,7 @@ with the badge.
 | Date | Build | State |
 |---|---|---|
 | 26 December 2026 | 0.1.0, first link | not installed; autotest scripts, sound counters, Moktar effects from FOX.COM |
+| 26 December 2026 | 0.1.0, a gamepad stays alive when another USB device is unplugged | not installed |
 
 ## Lessons for the skill
 
