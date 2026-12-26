@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
+# SPDX-License-Identifier: MIT
+#
+# moktar: from the menu straight to the last level by its code (3B9C, level 16),
+# which froze in the unchanged engine, then the power button's quit. Nothing
+# is played before it: on the badge a lost life takes the Esc of moktar.txt.
+9000 key 40
+13000 key 40
+17000 key 40
+21000 key 40
+28000 key 81
+29000 key 40
+33000 shot
+34000 key 32
+34400 key 5
+34800 key 38
+35200 key 6
+37000 shot
+38000 key 40
+42000 shot
+43000 key 40
+47000 shot
+47500 key 40
+49800 shot
+50000 down 79
+53000 shot
+57000 shot
+58000 up 79
+60000 quit
+72000 end

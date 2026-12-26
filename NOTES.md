@@ -95,25 +95,57 @@ lines of the engine. Before that each file was compared with the engine
 sources in the other ports: tanmatsu-prehistorik2 `NOTES.md`, "Licences", has
 the method and the result.
 
+## Measured on the badge
+
+26 December 2026, commit 72a31ae, files of the GOG release, volume 100, input
+from the scripts in `tools/autotest`. Four runs, each ended by itself in the
+launcher, without a crash or an error in the log: debug `titus` (113 s), debug
+`moktar` (113 s), debug `titus-last` and release `titus-last` (60 s each). Of
+the debug `titus-last` only the log was read. `moktar-last` ran on the PC only.
+
+| | Debug | Release |
+|---|---|---|
+| Pictures in a level | 29 to 35 a second | 31 to 33 |
+| Pictures in the menu | up to 77 | up to 72 |
+| Converting a picture | 0.9 to 1.2 ms | 0.9 to 1.1 ms |
+| Spare time of the game's core in a level | 81 to 92% | 82 to 87% |
+| Sound, of one core | at most 71% (music and OPL2) | at most 69% |
+| Longest sound block | 22 ms | 23 ms |
+| Sound frames a second | 44,034 to 44,188 | 44,007 to 44,136 |
+| PSRAM free, least | 29.36 MB | 29.98 MB |
+| Internal memory free, least | 131 KB | 159 KB |
+
+- The last levels, 15 of Titus and 16 of Moktar, run. Both freeze in the
+  unchanged engine.
+- `titus` did not reach level 15: on the badge the play went another way, a
+  life was lost, and the Esc fell in the wrong moment. `titus-last` goes there
+  straight from the menu.
+- The microphone of the PC heard -29 to -34 dBFS in play and -50 dBFS before
+  the start.
+- On the PC, `char` signed or unsigned in the port's own files gives the same
+  pictures (3862 and 3954) and the same sound. The engine's files are always
+  built with signed `char`.
+
 ## Not tested
 
-- Anything on the badge.
-- The sound: levels were measured, nobody has listened.
-- A gamepad; the wait screens of `main.c`.
+- Play by hand: keys of the badge, two keys at once, F5, the volume keys, the
+  question which game to play.
+- A gamepad. The sound by ear.
 - Level ends reached by play. The tour uses the engine's own test keys.
 
 ## Test plan for the badge
 
 `tools/card.py` talks to the card with badgelink's command line tool. Its
-head explains the commands. It was tested with a stand-in for the tool, not
-with the badge.
+head explains the commands. Done on the badge on 26 December 2026, but for
+step 6.
 
 1. `make install DEVICE=tanmatsu RELEASE=1`, then
-   `tools/card.py data ~/scout-data/sdcard/MANIFEST-titus.txt`: folders, 44
+   `tools/card.py data <MANIFEST>`: folders, 44
    files, then names and sizes are compared.
 2. `tools/card.py test titus`, `make run DEVICE=tanmatsu`. The run takes 113
-   seconds and ends in the launcher: title, menu, level 1 with keys, the code
-   EBEA, level 15 (the one that froze), 14 pictures, quit.
+   seconds and ends in the launcher: title, menu, level 1 with keys, 14
+   pictures, quit. `titus-last` and `moktar-last` (60 seconds) go straight to
+   the last level, the one that froze.
 3. `tools/card.py fetch titus <folder>`: `test-record.txt` has the heartbeat
    (frames, memory, sound in ms a second, sound frames a second and the
    loudest sample) and "quitting to the launcher".
@@ -126,8 +158,8 @@ with the badge.
 
 | Date | Build | State |
 |---|---|---|
-| 26 December 2026 | 0.1.0, first link | not installed; autotest scripts, sound counters, Moktar effects from FOX.COM |
-| 26 December 2026 | 0.1.0, a gamepad stays alive when another USB device is unplugged | not installed |
+| 26 December 2026 | 0.1.0, first link | not installed: autotest scripts, sound counters, Moktar effects from FOX.COM |
+| 26 December 2026 | 0.1.0, a gamepad stays alive when another USB device is unplugged (72a31ae) | debug and release passed the scripts; the release build stays on the badge for the play test |
 
 ## Lessons for the skill
 
@@ -152,4 +184,10 @@ with the badge.
   last level of OpenTitusCEnhanced hangs in `INIT_SCREENM`, since its smooth
   scrolling. A tour with skip keys that stops one level short does not see it.
   Start every level by itself and check the count. Source: `sources.cmake`,
-  the change to `scroll.c`. Badge: no. Belongs: diagnostics.md.
+  the change to `scroll.c`. Badge: yes, both last levels run. Belongs:
+  diagnostics.md.
+- A script made with a fast PC build plays another game on the badge: an enemy
+  hits, a life goes, and the next key lands in the wrong screen. Reach a level
+  that must be tested in a script of its own, from the menu, with no play before
+  it. Source: `tools/autotest/titus-last.txt`, "Measured on the badge". Badge:
+  yes. Belongs: diagnostics.md.

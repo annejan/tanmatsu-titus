@@ -7,7 +7,7 @@
 #   tools/card.py data <MANIFEST-x.txt>     makes the folders, uploads what is
 #                                           missing, compares names and sizes
 #   tools/card.py check <MANIFEST-x.txt>    compares only
-#   tools/card.py test titus|moktar|prehistorik2
+#   tools/card.py test titus|titus-last|moktar|moktar-last|prehistorik2
 #                                           puts the test's script on the card
 #   tools/card.py fetch titus|moktar|prehistorik2 <folder>
 #                                           gets the record, log and pictures
@@ -31,6 +31,8 @@ TOOL = os.environ.get("BADGELINK", os.path.join(here, "../badgelink/tools/badgel
 TESTS = {
     "titus": ("/sd/titus", "tanmatsu-titus/tools/autotest/titus.txt", "1"),
     "moktar": ("/sd/titus", "tanmatsu-titus/tools/autotest/moktar.txt", "2"),
+    "titus-last": ("/sd/titus", "tanmatsu-titus/tools/autotest/titus-last.txt", "1"),
+    "moktar-last": ("/sd/titus", "tanmatsu-titus/tools/autotest/moktar-last.txt", "2"),
     "prehistorik2": ("/sd/prehistorik2", "tanmatsu-prehistorik2/tools/autotest/prehistorik2.txt", None),
 }
 

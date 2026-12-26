@@ -6,7 +6,8 @@ the French game it was made from, on the
 engine is
 [OpenTitus](https://github.com/mynameiswanderson/OpenTitusCEnhanced).
 
-**Status:** in development, tested on a PC, not yet on the badge.
+**Status:** runs on the badge at full speed with sound. Scripts tested it there;
+nobody has played it by hand yet.
 
 You need the files of the game. The app and this repository contain no game
 data: **buy Titus the Fox on [GOG](https://www.gog.com)**. The GOG release has
@@ -59,10 +60,10 @@ at the last level you reached.
 | Start | pause |
 | Back | Esc |
 
-**Moktar's sound effects** need the folder `FOX` on the card too. The
-program of the Moktar in the GOG release has no AdLib table for them. The app takes the table from `FOX.COM`: it is the same,
-byte for byte, as the one another release of Moktar has. With only the folder
-`MOKTAR` there is music and no effects.
+**Moktar's sound effects** need the folder `FOX` on the card too. The program
+of the Moktar in the GOG release has no AdLib table for them, so the app takes
+the table from `FOX.COM`. With only the folder `MOKTAR` there is music and no
+effects.
 
 ## Build
 

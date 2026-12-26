@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
+# SPDX-License-Identifier: MIT
+#
+# titus: from the menu straight to the last level by its code (EBEA, level 15),
+# which froze in the unchanged engine, then the power button's quit. Nothing
+# is played before it: on the badge a lost life takes the Esc of titus.txt.
+9000 key 40
+13000 key 40
+17000 key 40
+21000 key 40
+28000 key 81
+29000 key 40
+33000 shot
+34000 key 8
+34400 key 5
+34800 key 8
+35200 key 4
+37000 shot
+38000 key 40
+42000 shot
+43000 key 40
+47000 shot
+47500 key 40
+49800 shot
+50000 down 79
+53000 shot
+57000 shot
+58000 up 79
+60000 quit
+72000 end
