@@ -6,8 +6,8 @@ the French game it was made from, on the
 engine is
 [OpenTitus](https://github.com/mynameiswanderson/OpenTitusCEnhanced).
 
-**Status:** runs on the badge at full speed with sound. Scripts tested it there;
-nobody has played it by hand yet.
+**Status:** runs on the badge at full speed with sound. Scripts tested it there,
+and it was played by hand.
 
 You need the files of the game. The app and this repository contain no game
 data: **buy Titus the Fox on [GOG](https://www.gog.com)**. The GOG release has
